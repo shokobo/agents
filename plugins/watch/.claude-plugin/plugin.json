@@ -1,0 +1,4 @@
+{
+  "name": "watch",
+  "description": "Checks a product's health every day by the signals that the product lists, and files what it finds."
+}

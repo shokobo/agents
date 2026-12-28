@@ -1,5 +1,16 @@
 {
   "name": "shokobo",
   "owner": { "name": "shokobo" },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "common",
+      "source": "./plugins/common",
+      "description": "What every agent needs: how to report, keep a memory, write on Zulip and ask the owner."
+    },
+    {
+      "name": "watch",
+      "source": "./plugins/watch",
+      "description": "Checks a product's health every day by the signals that the product lists, and files what it finds."
+    }
+  ]
 }

@@ -1,0 +1,4 @@
+{
+  "name": "common",
+  "description": "What every agent needs: how to report, keep a memory, write on Zulip and ask the owner."
+}
