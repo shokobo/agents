@@ -5,7 +5,7 @@ Definitions of software agents, as a plugin marketplace for Claude Code. They ar
 - `plugins/`: one plugin per agent, and one with what every agent needs.
 - `skills/`: skills that several agents share.
 
-`main` changes only when the owner merges a pull request. Issues are switched off, and pull requests are open to collaborators only.
+`main` holds only changes that the owner wrote or approved. Issues are switched off, and pull requests are open to collaborators only.
 
 ## The plugins
 
