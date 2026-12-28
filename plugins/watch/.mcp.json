@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "zulip": {
+      "command": "zulipmcp",
+      "env": {
+        "ZULIP_RC_PATH": "/run/agent/keys/zulip_bot",
+        "BOT_ALLOWED_PRIVATE_STREAMS": "${PRODUCT_ZULIP_OWNER_CHANNEL:-},${PRODUCT_ZULIP_AGENTS_CHANNEL:-}",
+        "BOT_ALLOWED_WRITE_STREAMS": "${PRODUCT_ZULIP_OWNER_CHANNEL:-},${PRODUCT_ZULIP_AGENTS_CHANNEL:-}",
+        "ZULIPMCP_TIMEZONE": "UTC"
+      }
+    }
+  }
+}
