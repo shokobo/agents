@@ -56,7 +56,17 @@ Each is the name of one channel, without a comma. If one is missing or empty, it
 
 **The same two values as `watch`.** In the channel for the owner it sends one message for each run that went on, and reads the answers. In the one for other agents it reads what they ask of it, and sends what they plan by.
 
-**It writes with its own login,** from a clone in `/tmp`. The GitHub app has the rights in `agent.json` and no other: it cannot change a workflow. That it does not push to the main branch, force a push or merge is an instruction. What holds it is the product's rules for branches: require a pull request there, approved by somebody else. On Zulip its server sends only to the two channels, but reads every public one and can react there.
+**It writes with its own login,** from a clone in `/tmp`. The GitHub app has the rights in `agent.json` and no other: it cannot change a workflow.
+
+**Only an instruction keeps it from the following.** What stops it for certain is up to the product:
+
+| It could | The product's own limit |
+|---|---|
+| Push to the main branch, merge, or change and delete other branches | Rules for branches: a pull request for the main branch, approved, and no forced push |
+| Approve a pull request that somebody else opened, since its login may write them | An approval counts only from accounts that the product names, such as code owners |
+| Read its bot's key and Claude's login, and write on Zulip without its server, or send them elsewhere | The bot has access to its two channels alone and is no administrator. Each of the two keys can be replaced |
+
+Its Zulip server sends to the two channels only, but reads every public one and can react there.
 
 **Its helper `architect:reader`** has the tools that open and search files, and no others. `architect` can start no other kind.
 

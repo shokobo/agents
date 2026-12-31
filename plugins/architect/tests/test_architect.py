@@ -188,7 +188,11 @@ class Commands(unittest.TestCase):
         uncommitted, unpushed, _ = self.compare()
         self.assertIn("?? other", uncommitted)
         self.assertIn("stash@{0}", uncommitted)
-        self.assertEqual(unpushed, "")
+        self.assertEqual([line for line in unpushed.splitlines() if " on day: " not in line], [])  # only the stash
+
+    def test_a_file_that_git_ignores_is_named(self):
+        self.run_in(self.work, "echo notes >> .git/info/exclude && echo text > notes")
+        self.assertIn("!! notes", self.compare()[0])
 
     def test_what_is_not_pushed_is_named_also_when_it_is_on_no_branch(self):
         self.commit("on-a-branch")
@@ -198,6 +202,18 @@ class Commands(unittest.TestCase):
         self.assertIn("on-a-branch", unpushed)
         self.assertIn("on-none", unpushed)
         self.assertIn("no pull requests found", branches["day"])
+
+    def test_a_commit_on_no_branch_is_named_wherever_it_stands_by_then(self):
+        commit = self.commit("in-time")
+        self.run_in(self.work, "git push -q origin day && git switch -q --detach")
+        self.commit("on-none")
+        self.run_in(self.work, "git switch -q day 2>/dev/null && git switch -q -c gone")
+        self.commit("on-a-deleted-branch")
+        self.run_in(self.work, "git switch -q day && git branch -q -D gone")
+        self.pulls.write_text(f"day OPEN {commit}\n")
+        _, unpushed, branches = self.compare()
+        self.assertEqual(sorted(line.split(" ", 1)[1] for line in unpushed.splitlines()), ["on-a-deleted-branch", "on-none"])
+        self.assertEqual(branches["day"], f"{commit} OPEN {commit} https://example.com/1")
 
     def test_a_push_that_the_remote_refuses_is_named(self):
         (self.github / "hooks/pre-receive").write_text("#!/bin/sh\nexit 1\n")
