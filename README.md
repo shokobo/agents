@@ -13,6 +13,7 @@ Definitions of software agents, as a plugin marketplace for Claude Code. They ar
 |---|---|
 | `common` | What every agent needs: how to report, keep a memory, write on Zulip and ask the owner. It is not an agent |
 | `watch` | The daily check of a product's health. It measures, changes nothing, files an issue for each new finding and tells the owner of the urgent ones |
+| `architect` | The daily review of a product's architecture. It judges what changed against the quality attributes, keeps the architecture pages true, and writes only by pull request, issue, comment and message |
 
 An agent is started with both `common` and its own plugin, and gets nothing of the others:
 
@@ -42,10 +43,28 @@ Each is the name of one channel, without a comma. If one is missing or empty, it
 
 `watch` expects its bot's `zuliprc` at `/run/agent/keys/zulip_bot`, and the program [`zulipmcp`](https://github.com/zulip/zulipmcp) on its path.
 
+## What `architect` takes from the product
+
+**The file `.agents/architect.md`** in the product's repository. Without it, `architect` stops and says so. What the file does not give, it does not do. It holds:
+
+- the pages it owns, among them the quality attributes, and its memory with the point up to which it has reviewed
+- what to check before it writes anything, such as whether today's review was done already
+- the name and address it commits with, how its branches are called, and another command for its clone if a whole one is too large
+- each kind of pull request it opens: what it may touch, who approves it, and whether auto-merge is turned on
+- how issues and comments are written, and how to find the link of its run
+- the owner's accounts, and a topic on Zulip if it is not the usual one
+
+**The same two values as `watch`.** In the channel for the owner it sends one message a run and reads the answers. In the one for other agents it reads what they ask of it, and sends what they plan by.
+
+**It writes with its own login,** from a clone in `/tmp`. The GitHub app has the rights in `agent.json` and no other: it cannot change a workflow. That it does not push to the main branch, force a push or merge is an instruction. What holds it is the product's rules for branches: require a pull request there, approved by somebody else. On Zulip its server sends only to the two channels, but reads every public one and can react there.
+
+**Its helper `architect:reader`** has the tools that open and search files, and no others. `architect` can start no other kind.
+
 ## Tests
 
 ```sh
 python3 -m unittest discover -s plugins/watch/tests
+python3 -m unittest discover -s plugins/architect/tests
 ```
 
-They need `claude` and `zulipmcp`, and no login.
+They need `claude`, `zulipmcp`, git and `jq`, and no login. What they share is in `plugins/common/tests`.
