@@ -48,13 +48,13 @@ Each is the name of one channel, without a comma. If one is missing or empty, it
 **The file `.agents/architect.md`** in the product's repository. Without it, `architect` stops and says so. What the file does not give, it does not do. It holds:
 
 - the pages it owns, among them the quality attributes, and its memory with the point up to which it has reviewed
-- what to check before it writes anything, such as whether today's review was done already
+- what to check before it writes anything, such as whether today's review was done already. If a check says stop, it writes nothing, the message to the owner included
 - the name and address it commits with, how its branches are called, and another command for its clone if a whole one is too large
 - each kind of pull request it opens: what it may touch, who approves it, and whether auto-merge is turned on
 - how issues and comments are written, and how to find the link of its run
-- the owner's accounts, and a topic on Zulip if it is not the usual one
+- the owner's account on Zulip, as the address that Zulip shows for a sender, and a topic if it is not the usual one. Without the account, nobody's word there counts as the owner's
 
-**The same two values as `watch`.** In the channel for the owner it sends one message a run and reads the answers. In the one for other agents it reads what they ask of it, and sends what they plan by.
+**The same two values as `watch`.** In the channel for the owner it sends one message for each run that went on, and reads the answers. In the one for other agents it reads what they ask of it, and sends what they plan by.
 
 **It writes with its own login,** from a clone in `/tmp`. The GitHub app has the rights in `agent.json` and no other: it cannot change a workflow. That it does not push to the main branch, force a push or merge is an instruction. What holds it is the product's rules for branches: require a pull request there, approved by somebody else. On Zulip its server sends only to the two channels, but reads every public one and can react there.
 

@@ -109,7 +109,7 @@ class Architect(WritesOnlyToTheProductsChannels, unittest.TestCase):
     def test_every_zulip_tool_it_names_is_one_that_zulipmcp_has(self):
         named = re.findall(ZULIP + r"(\w+)", TEXT)
         has = ask_zulipmcp("import json; from zulipmcp import mcp; print(json.dumps(dir(mcp)))")
-        self.assertEqual(len(named), 5)
+        self.assertEqual(len(named), 6)
         self.assertLessEqual(set(named), set(has))
 
     def test_it_starts_helpers_that_can_only_read_and_no_others(self):
