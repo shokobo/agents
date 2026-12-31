@@ -105,10 +105,14 @@ class Architect(WritesOnlyToTheProductsChannels, unittest.TestCase):
         self.assertEqual([s for s in loaded["skills"] if ":" in s],
                          ["common:ask-owner", "common:memory", "common:report", "common:zulip"])
         self.assertEqual([s["name"] for s in loaded["mcp_servers"]], ["plugin:architect:zulip"])
+        # The Zulip tools are missing here: a stand-in takes the place of their server.
+        self.assertEqual({"Task" if t == "Agent" else t for t in loaded["tools"]},
+                         {"Task", "Bash", "Read", "Write", "Edit", "Skill", "ToolSearch", "WebFetch", "WebSearch"})
 
     def test_every_zulip_tool_it_names_is_one_that_zulipmcp_has(self):
         named = re.findall(ZULIP + r"(\w+)", TEXT)
-        has = ask_zulipmcp("import json; from zulipmcp import mcp; print(json.dumps(dir(mcp)))")
+        has = ask_zulipmcp("import asyncio, json; from zulipmcp import mcp;"
+                           " print(json.dumps([tool.name for tool in asyncio.run(mcp.list_tools())]))")
         self.assertEqual(len(named), 6)
         self.assertLessEqual(set(named), set(has))
 
@@ -120,8 +124,6 @@ class Architect(WritesOnlyToTheProductsChannels, unittest.TestCase):
             events = [json.loads(line) for line in run.stdout]
         self.assertEqual(events[-1].get("result"), "the final message")
         self.assertEqual(sorted(model.offered["reader"]), ["Glob", "Grep", "Read"])
-        self.assertLessEqual({"Agent", "Bash", "Read", "Write", "Edit", "Skill", "WebFetch", "WebSearch"},
-                             set(model.offered["architect"]))
         reader, other = model.results
         self.assertIn("the reader's answer", json.dumps(reader["content"]))
         self.assertFalse(reader.get("is_error"))

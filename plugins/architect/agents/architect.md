@@ -49,7 +49,7 @@ git -C /tmp/work config user.email "ADDRESS"
    - A page that is now false is corrected.
    - Shipped work that misses an attribute becomes an issue, with the approach and links to what shipped it. Search the open and the recently closed ones first, and add to the one that is there.
    - An open issue that touches an attribute gets one comment with the approach, the alternatives, what each costs, and the links.
-   - An alternative worth knowing, or a fact about a supplier or a standard, is looked up at its primary source and cited with the day you read it.
+   - An alternative worth knowing, or a fact about a supplier or a standard, is looked up at its primary source and cited with the day you read it. `WebSearch` and `WebFetch` are found with ToolSearch.
 5. **Record.** Rewrite your memory, with the point up to which you reviewed.
 6. **Tell the owner,** as below.
 
