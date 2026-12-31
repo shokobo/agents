@@ -1,0 +1,16 @@
+{
+  "id": "architect",
+  "identities": {
+    "github_app": {
+      "contents": "write",
+      "issues": "write",
+      "pull_requests": "write",
+      "actions": "read",
+      "checks": "read",
+      "statuses": "read"
+    },
+    "zulip_bot": {}
+  },
+  "secrets": ["claude"],
+  "result": "github_workflow_artifact"
+}

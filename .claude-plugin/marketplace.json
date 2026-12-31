@@ -11,6 +11,11 @@
       "name": "watch",
       "source": "./plugins/watch",
       "description": "Checks a product's health every day by the signals that the product lists, and files what it finds."
+    },
+    {
+      "name": "architect",
+      "source": "./plugins/architect",
+      "description": "Reviews every day what changed in a product against its quality attributes, keeps its architecture pages true, and proposes changes as pull requests and issues."
     }
   ]
 }
